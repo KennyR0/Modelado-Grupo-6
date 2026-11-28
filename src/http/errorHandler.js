@@ -7,6 +7,7 @@ const MAPA = {
   CUPO_LLENO: [409, 'slots-full', 'No hay cupos disponibles'],
   POSTULACION_DUPLICADA: [409, 'duplicate-application', 'Ya postulaste a este reto'],
   ESTADO_INVALIDO: [409, 'invalid-state', 'El reto no admite esta acción'],
+  HORARIO_INCOMPATIBLE: [409, 'schedule-conflict', 'Choque de horario'],
 };
 
 export function problem(res, req, { status, slug, title, detail, errors }) {
