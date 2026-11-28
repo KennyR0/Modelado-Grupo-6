@@ -8,7 +8,8 @@ export function rutasPostulaciones(repo) {
 
   // IMP-05: el voluntario postula; queda PENDIENTE.
   r.post('/retos/:id/postulaciones', requireRole('voluntario'), (req, res) => {
-    res.status(201).json(servicio.postular(req.user, req.params.id));
+    const confirmarAunqueChoque = req.body?.confirmarAunqueChoque === true;
+    res.status(201).json(servicio.postular(req.user, req.params.id, { confirmarAunqueChoque }));
   });
 
   // IMP-06: el organizador dueño revisa y decide.
