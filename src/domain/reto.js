@@ -59,3 +59,6 @@ export function publicar({ actor, reto }) {
   }
   return conTransicion(reto, 'PUBLICADO');
 }
+
+// IMP-09: pendiente (TDD: primero la prueba).
+export function cancelar() {}
