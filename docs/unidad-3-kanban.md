@@ -17,19 +17,29 @@ Columnas: Backlog -> Por hacer -> En desarrollo -> En revisión -> Pruebas -> He
 
 WIP máximo: 2 en En desarrollo y 2 en Pruebas. Al llegar al límite, no se inicia otra tarjeta. Hecho exige criterios cumplidos, pruebas aprobadas, revisión por otro integrante y documentación actualizada.
 
-## Datos reales y simulación identificada
+## Datos reales (GitHub) y simulación identificada
 
-El repositorio no contenía historial verificable. Los cinco primeros trabajos tienen borradores en esta carpeta, pero el equipo todavía no ha confirmado responsables ni fechas; permanecen Por hacer. Las capturas locales muestran el tablero propuesto. La captura 2 es una simulación explícita del límite WIP, no un movimiento real ni evidencia de participación. El registro editable está en docs/kanban/registro_flujo.csv.
-
-Bloqueo real: la integración de GitHub devolvió 403 al intentar escribir y la red local no resolvió github.com. Resolución provisional: se preparó una carpeta editable y PDFs locales; falta subirlos al repositorio. La revisión humana también sigue pendiente.
+Se miden 8 tarjetas (K6-11 a K6-18, PR #1 a #8) que llegaron a Hecho entre el 27/11 22:48 y el 28/11 17:09. **Datos reales:** el inicio es el primer commit (`git log`) y el fin es el merge del PR (`merged_at` en la API de GitHub). Como fecha de solicitud se usa la del backlog común (24/11), porque las horas de entrada al tablero no se anotaron. Las capturas redibujan estados reales del tablero a partir de ese historial. **Simulación identificada:** solo el flujo «después» de la mejora. Detalle en [kanban/tablero.md](kanban/tablero.md) y [kanban/registro_flujo.csv](kanban/registro_flujo.csv).
 
 ## Métricas
 
-Período real disponible: preparación local del 24 de noviembre de 2026. Tiempo de entrega = fecha de Hecho - fecha de solicitud; tiempo de ciclo = fecha de Hecho - fecha de inicio; throughput = tarjetas movidas a Hecho en el período. Hay 0 cierres verificables y throughput real 0. Como faltan solicitud, inicio y cierre, no se pueden calcular tiempos de entrega ni ciclo. La simulación solo ilustra un estado WIP de 2/2 en desarrollo y 2/2 en pruebas; no se usa para métricas.
+- **Tiempo de entrega** (Hecho − Solicitud): unos 3–4 días.
+- **Tiempo de ciclo** (Hecho − Inicio): mediana de 12 min; promedio de 2 h 09 min (30 min sin K6-14).
+- **Cantidad terminada:** 8 tarjetas en 18 h 21 min.
+- **Tiempo en revisión:** PR #2, 49 min; PR #4, 13 h 31 min.
 
-## Cuello de botella y mejora
+## Cuello de botella, mejora y antes/después
 
-El cuello actual es la validación del equipo y la publicación: cinco borradores esperan adopción/revisión y la publicación remota está bloqueada. Mejora aplicada al paquete local: centralizar backlog, reglas, registro y evidencias en un solo lugar. Mejora propuesta al equipo: checklist común, revisor distinto del responsable y no jalar más trabajo al alcanzar WIP. La comparación del flujo antes/después queda pendiente hasta probar el cambio con datos reales; no se afirma un aumento de throughput.
+El cuello de botella es **En revisión**: el PR [#4](https://github.com/KennyR0/Modelado-Grupo-6/pull/4) esperó 13 h 31 min la revisión de Randi y explica el 80 % del tiempo de ciclo total. **Mejora acordada:** el revisor y la franja se asignan al abrir el PR (de noche, la franja es de 08:00 a 09:00), hay un límite de 2 tarjetas en revisión y se exige 1 aprobación en la protección de `main` (los PR #3 y #5 a #8 se fusionaron sin revisión de otro integrante).
+
+| Indicador | Antes (real) | Después (simulación identificada) |
+|---|---|---|
+| Espera en revisión del PR #4 | 13 h 31 min | 8 h 37 min |
+| Tiempo de ciclo promedio | 2 h 09 min | 1 h 32 min |
+| Período para 8 tarjetas | 18 h 21 min | 13 h 27 min |
+| PR revisados o fusionados por otro integrante | 3 de 8 | 8 de 8 |
+
+La primera medición real del «después» será el PR de esta entrega, con revisor y franja asignados.
 
 ## Aportes
 

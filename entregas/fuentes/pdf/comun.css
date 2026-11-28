@@ -1,0 +1,25 @@
+@page { size: A4; margin: 16mm 16mm 16mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "DejaVu Sans", Arial, sans-serif; font-size: 10pt; line-height: 1.45; color: #1f2328; margin: 0; }
+h1 { font-size: 22pt; margin: 0 0 4mm; color: #0b3d6e; }
+h2 { font-size: 13.5pt; color: #0b3d6e; margin: 0 0 2.5mm; padding-bottom: 1mm; border-bottom: 1.5px solid #c9d6e3; }
+h3 { font-size: 11pt; margin: 4mm 0 1.5mm; }
+p { margin: 0 0 2.5mm; }
+.page { page-break-after: always; }
+.page:last-child { page-break-after: auto; }
+.portada { display: flex; flex-direction: column; justify-content: center; height: 255mm; }
+.portada .sub { font-size: 13pt; color: #57606a; margin-bottom: 14mm; }
+table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 3mm; font-size: 8.6pt; }
+th, td { border: 1px solid #c9d1d9; padding: 1.4mm 1.8mm; text-align: left; vertical-align: top; }
+th { background: #eef3f8; }
+table.ficha { font-size: 10.5pt; } table.ficha th { width: 34mm; }
+.fig { margin: 2mm 0 3.5mm; text-align: center; }
+.fig img { max-width: 100%; border: 1px solid #d0d7de; }
+.fig .cap { font-size: 8.3pt; color: #57606a; margin-top: 1mm; }
+.nota { background: #fff8e5; border-left: 4px solid #d4a72c; padding: 2mm 3mm; font-size: 9pt; margin: 2mm 0 3mm; }
+.ok { background: #eef8f0; border-left: 4px solid #1a7f37; padding: 2mm 3mm; font-size: 9pt; margin: 2mm 0 3mm; }
+.hueco { border: 2px dashed #cf222e; color: #cf222e; padding: 6mm; text-align: center; font-size: 9.5pt; margin: 2mm 0 3mm; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.6pt; background: #f2f4f7; padding: 0 1mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; } li { margin-bottom: .8mm; }
+.pie { font-size: 8pt; color: #57606a; }
+.dos { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }

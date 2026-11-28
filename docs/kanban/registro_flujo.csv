@@ -1,6 +1,9 @@
-﻿ID,Responsable propuesto,Estado,Solicitud,Inicio,Hecho,Evidencia,Bloqueo / resolución
-K6-01,Joan,Por hacer,No registrado,No registrado,Pendiente,docs/unidad-2-plan.md#vision,Borrador pendiente de adopción y revisión del equipo.
-K6-02,Joan,Por hacer,No registrado,No registrado,Pendiente,docs/backlog-impulsolocal.md#story-map,Borrador pendiente de adopción y revisión del equipo.
-K6-03,Kenny,Por hacer,No registrado,No registrado,Pendiente,docs/backlog-impulsolocal.md,Borrador pendiente de adopción y revisión del equipo.
-K6-04,Kenny,Por hacer,No registrado,No registrado,Pendiente,docs/unidad-2-plan.md#estimacion,Borrador pendiente de adopción y revisión del equipo.
-K6-05,Randi,Por hacer,No registrado,No registrado,Pendiente,docs/kanban/tablero.md,Borrador pendiente de adopción y revisión del equipo.
+﻿ID,Tarjeta,Responsable,Revisor,Estado,Solicitud,Inicio (1er commit),Hecho (merge),Cycle time (min),Evidencia,Bloqueo / resolución
+K6-11,Esqueleto + CI,Kenny,Joan (merge),Hecho,2026-11-24,2026-11-27 22:48,2026-11-27 23:03,15,https://github.com/KennyR0/Modelado-Grupo-6/pull/1,—
+K6-12,IMP-05/06 postular y decidir,Kenny,Joan,Hecho,2026-11-24,2026-11-27 23:06,2026-11-28 00:03,57,https://github.com/KennyR0/Modelado-Grupo-6/pull/2,Esperaba la revisión de Joan (PR abierto 23:11; Approve 00:00); se resolvió con su Approve.
+K6-13,IMP-01/02/04/07 voluntario,Kenny,—,Hecho,2026-11-24,2026-11-28 00:05,2026-11-28 00:14,9,https://github.com/KennyR0/Modelado-Grupo-6/pull/3,—
+K6-14,IMP-03/08/09 organizador,Kenny,Randi,Hecho,2026-11-24,2026-11-28 00:15,2026-11-28 13:56,821,https://github.com/KennyR0/Modelado-Grupo-6/pull/4,Esperó unas 13 h la revisión de Randi (PR abierto 00:23; Approve 13:54).
+K6-15,Vistas accesibles,Kenny,—,Hecho,2026-11-24,2026-11-28 14:02,2026-11-28 15:48,106,https://github.com/KennyR0/Modelado-Grupo-6/pull/5,Se perdió la sesión de GitHub; se resolvió iniciando sesión.
+K6-16,Evidencias del código,Kenny,—,Hecho,2026-11-24,2026-11-28 16:02,2026-11-28 16:10,8,https://github.com/KennyR0/Modelado-Grupo-6/pull/6,—
+K6-17,IMP-10 panel de participación,Kenny,—,Hecho,2026-11-24,2026-11-28 16:18,2026-11-28 16:22,4,https://github.com/KennyR0/Modelado-Grupo-6/pull/7,—
+K6-18,Plan de desarrollo,Kenny,—,Hecho,2026-11-24,2026-11-28 17:00,2026-11-28 17:09,9,https://github.com/KennyR0/Modelado-Grupo-6/pull/8,—
