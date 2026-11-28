@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Unidad 3 - Tablero Kanban - Grupo 6</title>
+<link rel="stylesheet" href="comun.css"></head><body>
+
+<section class="page">
+  <h1>Tablero Kanban: gestión del flujo del proyecto</h1>
+  <div class="sub" style="font-size:11.5pt;color:#57606a;margin-bottom:4mm">Unidad 3 · Visualización, sistema pull, límites WIP y mejora continua · ImpulsoLocal</div>
+  <table class="ficha" style="font-size:9.5pt">
+    <tr><th>Curso</th><td>Modelado Ágil de Software · IS-505 · 2026-2 · Paralelo A</td></tr>
+    <tr><th>Equipo</th><td>Grupo 6: Joan Samir Intriago Rade · Kenny Ariel Rivera Santana · Randi Jair Lopez Chavez</td></tr>
+    <tr><th>Tablero (enlace)</th><td>https://github.com/KennyR0/Modelado-Grupo-6/blob/main/docs/kanban/tablero.md</td></tr>
+    <tr><th>Repositorio</th><td>https://github.com/KennyR0/Modelado-Grupo-6</td></tr>
+    <tr><th>Fecha</th><td>28 de noviembre de 2026 (hora de Ecuador, UTC-5)</td></tr>
+  </table>
+
+  <h2>1. Contexto</h2>
+  <p>ImpulsoLocal conecta voluntarios con retos breves de organizaciones del barrio. Es el mismo proyecto y el mismo equipo de la Unidad 2. Las tarjetas salen del backlog común (<code>docs/backlog-impulsolocal.md</code>, historias IMP-01 a IMP-10) y el tablero sigue cada una desde ese backlog hasta su fusión en <code>main</code>. Este mismo tablero se reutiliza en la práctica integradora.</p>
+
+  <h2>2. Origen de las fechas: datos reales y simulación identificada</h2>
+  <table>
+    <tr><th>Dato</th><th>De dónde sale</th><th>Tipo</th></tr>
+    <tr><td>Solicitada</td><td>24/11/2026, fecha del backlog común. No anotamos la hora en que cada tarjeta entró al tablero, así que usamos solo la fecha y no inventamos horas.</td><td>Real (solo la fecha)</td></tr>
+    <tr><td>Iniciada</td><td>Hora del primer commit de la rama de la tarjeta (<code>git log</code>).</td><td>Real</td></tr>
+    <tr><td>Terminada</td><td>Hora del merge del PR en <code>main</code> (API de GitHub, campo <code>merged_at</code>).</td><td>Real</td></tr>
+    <tr><td>Tiempo en revisión y bloqueos</td><td>Apertura del PR y <i>Approve</i> del revisor (<code>/pulls/{n}/reviews</code>).</td><td>Real</td></tr>
+    <tr><td>Capturas 1 a 3</td><td>Estados reales del tablero en tres momentos, redibujados a partir de ese historial.</td><td>Real (reconstruido)</td></tr>
+    <tr><td>Flujo «después» de la mejora (sección 7)</td><td>Cálculo de lo que habría pasado si la mejora hubiera estado vigente.</td><td><b>Simulación identificada</b></td></tr>
+  </table>
+  <p class="pie">GitHub guarda las horas en UTC; aquí se muestran en hora de Ecuador. Por ejemplo, el merge del PR #4 figura como <code>2026-11-28T18:56:05Z</code>, que son las 13:56 en Ecuador. La versión anterior de este informe decía «No registrado» porque el repositorio todavía no tenía historial.</p>
+</section>
+
+<section class="page">
+  <h2>3. Columnas, políticas y definición de terminado</h2>
+  <table>
+    <tr><th>Columna</th><th>Política de entrada</th><th>Política de salida</th></tr>
+    <tr><td>Backlog</td><td>Necesidad descrita y ligada a una historia IMP.</td><td>Priorizada y con criterios de aceptación claros.</td></tr>
+    <tr><td>Por hacer</td><td>Responsable, criterios y dependencias listos.</td><td>Se jala solo si En desarrollo tiene menos de 2.</td></tr>
+    <tr><td>En desarrollo</td><td>Pull con WIP menor que 2; rama <code>feature/IMP-XX</code>; ciclo TDD rojo → verde → refactor.</td><td>Criterios cubiertos y PR abierto.</td></tr>
+    <tr><td>En revisión</td><td>PR con evidencia enlazada y revisor distinto del autor.</td><td>Approve o devolución con una observación concreta.</td></tr>
+    <tr><td>Pruebas</td><td>Revisión aprobada y WIP menor que 2.</td><td>Check <code>test</code> de GitHub Actions en verde.</td></tr>
+    <tr><td>Hecho</td><td>Cumple la definición de terminado.</td><td>Merge en <code>main</code>; cualquier cambio posterior es una tarjeta nueva.</td></tr>
+  </table>
+  <p><b>Definición de terminado (DoD):</b></p>
+  <ol>
+    <li>Se cumplen los criterios de aceptación de la historia.</li>
+    <li>Hay pruebas automatizadas y el CI está en verde.</li>
+    <li>Otro integrante revisó y aprobó el cambio.</li>
+    <li>La documentación está actualizada.</li>
+    <li>El cambio está fusionado en <code>main</code> y desplegado.</li>
+  </ol>
+  <p><b>WIP y sistema pull:</b> máximo 2 tarjetas en En desarrollo y 2 en Pruebas. Nadie empuja trabajo: cada persona jala la siguiente tarjeta de Por hacer solo cuando hay espacio. Si una columna llega al límite, no se empieza otra tarjeta; primero se ayuda a terminar las que ya están.</p>
+  <p><b>Cómo se aplicó en el período:</b> En desarrollo nunca tuvo más de 1 tarjeta, porque las ramas se abrieron una tras otra (ver capturas). Mientras el PR #4 estaba en revisión, no se empezó ninguna tarjeta nueva: «Vistas accesibles» comenzó a las 14:02, seis minutos después del merge del #4.</p>
+
+</section>
+
+<section class="page">
+  <h2>4. Tarjetas registradas (8)</h2>
+  <table>
+    <tr><th>ID</th><th>Tarjeta</th><th>Resp. → revisor</th><th>Criterio de aceptación</th><th>Evidencia</th></tr>
+    <tr><td>K6-11</td><td>Esqueleto + CI</td><td>Kenny → Joan</td><td><code>/health</code> responde, los errores siguen RFC 9457 y el CI corre en cada push y PR.</td><td>PR #1</td></tr>
+    <tr><td>K6-12</td><td>IMP-05/06 Postular y decidir</td><td>Kenny → Joan</td><td>La postulación queda pendiente de decisión humana; la aceptación no supera el cupo; solo decide el organizador dueño.</td><td>PR #2</td></tr>
+    <tr><td>K6-13</td><td>IMP-01/02/04/07 Voluntario</td><td>Kenny</td><td>El catálogo muestra solo retos publicados con cupo; cada recomendación explica por qué y no inscribe; el choque de horario se advierte antes de postular.</td><td>PR #3</td></tr>
+    <tr><td>K6-14</td><td>IMP-03/08/09 Organizador</td><td>Kenny → Randi</td><td>Publicar exige horario, cupo, habilidades y criterio; solo el organizador valida el cierre; cancelar conserva el historial y las alternativas no inscriben.</td><td>PR #4</td></tr>
+    <tr><td>K6-15</td><td>Vistas accesibles</td><td>Kenny</td><td>Las vistas declaran idioma, salto al contenido, regiones de estado y labels; contraste AA y foco visible.</td><td>PR #5</td></tr>
+    <tr><td>K6-16</td><td>Evidencias del código</td><td>Kenny</td><td>Publicadas la trazabilidad historia → código → prueba, los RNF, la cobertura, el C4 nivel 4 y el guion de la demo.</td><td>PR #6</td></tr>
+    <tr><td>K6-17</td><td>IMP-10 Panel de participación</td><td>Kenny</td><td>Los totales separan pendientes, confirmadas y cerradas, y coinciden con los registros de prueba.</td><td>PR #7</td></tr>
+    <tr><td>K6-18</td><td>Plan de desarrollo</td><td>Kenny</td><td>Plan de código e investigación del grupo publicado en <code>docs/</code>.</td><td>PR #8</td></tr>
+  </table>
+  <p class="pie">Enlace de cada PR: https://github.com/KennyR0/Modelado-Grupo-6/pull/N. Las tarjetas K6-01 a K6-10 (documentación de la Unidad 2) siguen en el tablero, pero no se miden porque no tienen commits ni merges propios con fecha.</p>
+
+  <h2>5. Capturas del tablero en tres momentos</h2>
+  <div class="fig"><img src="../img/k1.png" style="width:84%"><div class="cap">Captura 1 · 27/11, 23:30: K6-11 está en Hecho y K6-12 (PR #2) espera la revisión de Joan.</div></div>
+</section>
+
+<section class="page">
+
+  <div class="fig"><img src="../img/k2.png" style="width:92%"><div class="cap">Captura 2 · 28/11, 01:00: K6-14 (PR #4) está bloqueada en En revisión, esperando a Randi. No se jala ninguna otra tarjeta.</div></div>
+  <div class="fig"><img src="../img/k3.png" style="width:78%"><div class="cap">Captura 3 · 28/11, 17:10: las 8 tarjetas están en Hecho, con el inicio, el merge y el cycle time de cada una.</div></div>
+</section>
+
+<section class="page">
+  <h2>6. Registro de fechas y métricas</h2>
+  <table>
+    <tr><th>ID</th><th>Solicitada</th><th>Iniciada (1er commit)</th><th>Terminada (merge)</th><th>Lead time</th><th>Cycle time</th><th>Bloqueo / resolución</th></tr>
+    <tr><td>K6-11</td><td>24/11</td><td>27/11 22:48</td><td>27/11 23:03</td><td>≈ 3 d</td><td>15 min</td><td>—</td></tr>
+    <tr><td>K6-12</td><td>24/11</td><td>27/11 23:06</td><td>28/11 00:03</td><td>≈ 4 d</td><td>57 min</td><td>Esperaba la revisión de Joan (49 min); se resolvió con su Approve a las 00:00.</td></tr>
+    <tr><td>K6-13</td><td>24/11</td><td>28/11 00:05</td><td>28/11 00:14</td><td>≈ 4 d</td><td>9 min</td><td>—</td></tr>
+    <tr><td>K6-14</td><td>24/11</td><td>28/11 00:15</td><td>28/11 13:56</td><td>≈ 4 d</td><td>13 h 41 min</td><td>Esperó 13 h 31 min la revisión de Randi (PR abierto 00:23, Approve 13:54).</td></tr>
+    <tr><td>K6-15</td><td>24/11</td><td>28/11 14:02</td><td>28/11 15:48</td><td>≈ 4 d</td><td>1 h 46 min</td><td>Se perdió la sesión de GitHub; se resolvió volviendo a iniciar sesión.</td></tr>
+    <tr><td>K6-16</td><td>24/11</td><td>28/11 16:02</td><td>28/11 16:10</td><td>≈ 4 d</td><td>8 min</td><td>—</td></tr>
+    <tr><td>K6-17</td><td>24/11</td><td>28/11 16:18</td><td>28/11 16:22</td><td>≈ 4 d</td><td>4 min</td><td>—</td></tr>
+    <tr><td>K6-18</td><td>24/11</td><td>28/11 17:00</td><td>28/11 17:09</td><td>≈ 4 d</td><td>9 min</td><td>—</td></tr>
+  </table>
+  <table>
+    <tr><th>Métrica</th><th>Fórmula</th><th>Resultado (período: 27/11 22:48 → 28/11 17:09, 18 h 21 min)</th></tr>
+    <tr><td>Tiempo de entrega (lead time)</td><td>Terminada − Solicitada</td><td>Unos 3–4 días: 3 días para K6-11 y 4 días para las otras siete. Se da en días porque la solicitud solo tiene fecha.</td></tr>
+    <tr><td>Tiempo de ciclo (cycle time)</td><td>Terminada − Iniciada</td><td>Mediana de 12 min; promedio de 2 h 09 min (1029 min / 8). Sin K6-14, el promedio es de 30 min.</td></tr>
+    <tr><td>Cantidad terminada (throughput)</td><td>Tarjetas en Hecho en el período</td><td>8 tarjetas en 18 h 21 min (≈ 0,44 por hora).</td></tr>
+    <tr><td>Tiempo en revisión</td><td>Approve − apertura del PR</td><td>PR #2: 49 min. PR #4: 13 h 31 min.</td></tr>
+  </table>
+  <p>K6-14 por sí sola suma el 80 % del cycle time total: 821 de 1029 minutos. Hay una gran diferencia entre la mediana (12 min) y el promedio (2 h 09 min), y esa diferencia viene de la espera en revisión, no del trabajo en sí: el código del PR #4 se escribió entre las 00:15 y las 00:21.</p>
+</section>
+
+<section class="page">
+  <h2>7. Cuello de botella, mejora y comparación antes/después</h2>
+  <p><b>Cuello de botella: la columna En revisión.</b> El PR #4 se abrió a las 00:23 y recibió el Approve a las 13:54, así que estuvo unas 13 h esperando revisor. El PR #2 esperó menos de 1 h. <b>Causa:</b> al abrir el PR no se acordó quién revisaba ni cuándo, y el PR se abrió de madrugada.</p>
+  <p><b>Mejora acordada:</b></p>
+  <ol>
+    <li>Al abrir cada PR, el autor asigna al revisor en GitHub y escribe en el PR la franja de revisión acordada. Si el PR se abre de noche, la franja es de 08:00 a 09:00 del día siguiente.</li>
+    <li>Límite de 2 tarjetas en En revisión: si se alcanza, nadie empieza otra tarjeta y quien queda libre revisa (sistema pull).</li>
+    <li>La protección de <code>main</code> exige, además del check <code>test</code>, 1 aprobación. Así se corrige otro hallazgo: K6-13, K6-15, K6-16, K6-17 y K6-18 se fusionaron sin revisión de otro integrante, lo que incumple el punto 3 de la DoD.</li>
+  </ol>
+  <table>
+    <tr><th>Indicador</th><th>Antes (datos reales)</th><th>Después (simulación identificada)</th></tr>
+    <tr><td>Espera en revisión del PR #4</td><td>13 h 31 min</td><td>8 h 37 min (Approve a las 09:00, dentro de la franja)</td></tr>
+    <tr><td>Cycle time de K6-14</td><td>13 h 41 min</td><td>8 h 47 min</td></tr>
+    <tr><td>Cycle time promedio</td><td>2 h 09 min</td><td>1 h 32 min (735 min / 8)</td></tr>
+    <tr><td>Duración del período para 8 tarjetas</td><td>18 h 21 min</td><td>13 h 27 min (las tarjetas siguientes empiezan 4 h 54 min antes)</td></tr>
+    <tr><td>Throughput</td><td>≈ 0,44 tarjetas por hora</td><td>≈ 0,59 tarjetas por hora</td></tr>
+    <tr><td>PR revisados o fusionados por otro integrante</td><td>3 de 8 (#1, #2 y #4)</td><td>8 de 8 (lo exige la protección de <code>main</code>)</td></tr>
+  </table>
+  <p class="pie"><b>Simulación:</b> la columna «Después» usa los mismos tiempos reales de trabajo y solo cambia la espera del PR #4 según la franja acordada. No es una medición. La primera medición real será el PR de esta entrega, con revisor y franja asignados, y se anotará en <code>docs/kanban/registro_flujo.csv</code>.</p>
+
+  <h2>8. Aportes</h2>
+  <ul>
+    <li><b>Kenny Ariel Rivera Santana:</b> desarrollo de las 8 tarjetas (PR #1 a #8), el CI y el despliegue.</li>
+    <li><b>Joan Samir Intriago Rade:</b> merge del PR #1 y revisión con Approve del PR #2.</li>
+    <li><b>Randi Jair Lopez Chavez:</b> políticas del tablero, revisión con Approve del PR #4, registro de fechas desde GitHub, cálculo de métricas, capturas, análisis del cuello de botella y redacción del informe.</li>
+  </ul>
+  <p class="pie">Cada integrante confirma su aporte antes de entregar. Fuentes: sílabo IS-505 2026-2, Unidad 3; The Kanban Guide (mayo de 2025), https://kanbanguides.org/the-kanban-guide/2025.5/; historial y API de GitHub del repositorio del grupo.</p>
+</section>
+</body></html>
