@@ -5,7 +5,10 @@ export const DECISIONES = Object.freeze(['ACEPTAR', 'RECHAZAR']);
 const confirmadasDe = (retoId, postulaciones) =>
   postulaciones.filter((p) => p.retoId === retoId && p.estado === 'CONFIRMADA').length;
 
-const hayCupo = (reto, postulaciones) => confirmadasDe(reto.id, postulaciones) < reto.cupo;
+export const cuposDisponibles = (reto, postulaciones) =>
+  Math.max(0, reto.cupo - confirmadasDe(reto.id, postulaciones));
+
+const hayCupo = (reto, postulaciones) => cuposDisponibles(reto, postulaciones) > 0;
 
 export const esOrganizadorDe = (actor, reto) =>
   actor?.rol === 'organizador' && actor.id === reto.organizadorId;
