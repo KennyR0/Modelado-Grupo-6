@@ -7,8 +7,8 @@ Todo lo de esta página es verificable en GitHub. Para las capturas, abrir cada 
 | Qué | Dónde |
 |---|---|
 | Aplicación | https://impulsolocal-grupo6.onrender.com (voluntario) · https://impulsolocal-grupo6.onrender.com/organizador.html |
-| Versión desplegada | https://impulsolocal-grupo6.onrender.com/health → `{"status":"ok","version":"1.0.0","commit":"21c4536…"}` |
-| Etiqueta | [`v1.0.0`](https://github.com/KennyR0/Modelado-Grupo-6/releases/tag/v1.0.0) sobre el commit `21c4536` |
+| Versión desplegada | https://impulsolocal-grupo6.onrender.com/health → muestra `version` y el `commit` exacto que está en línea (cambia con cada merge a `main`) |
+| Etiquetas | [`v1.0.0`](https://github.com/KennyR0/Modelado-Grupo-6/releases/tag/v1.0.0) (`21c4536`): MVP con IMP-01 a IMP-09 y vistas · [`v1.1.0`](https://github.com/KennyR0/Modelado-Grupo-6/releases/tag/v1.1.0): agrega IMP-10 (panel de participación) |
 | Despliegue automático | job `deploy` de la [ejecución de CI en `main`](https://github.com/KennyR0/Modelado-Grupo-6/actions/runs/46188349325): corre solo si pasan las pruebas y llama al Deploy Hook de Render guardado como secreto `RENDER_DEPLOY_HOOK_URL` (Auto-Deploy de Render apagado) |
 | Logs | Render → servicio `impulsolocal-grupo6` → pestaña **Logs** |
 | Rollback | Render → **Events** → elegir un despliegue anterior → **Rollback** (el plan gratuito permite volver a los 2 anteriores), o `git revert <sha>` + push a `main`, que el CI vuelve a desplegar |
