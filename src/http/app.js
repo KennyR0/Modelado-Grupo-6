@@ -7,6 +7,7 @@ import { demoAuth } from './auth.js';
 import { errorHandler, notFound } from './errorHandler.js';
 import { rutasPostulaciones } from './rutas/postulaciones.js';
 import { rutasVoluntario } from './rutas/voluntario.js';
+import { rutasOrganizador } from './rutas/organizador.js';
 
 const { version } = JSON.parse(
   readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
@@ -36,6 +37,7 @@ export function createApp({ repo = createRepo(loadSeed()) } = {}) {
   app.get('/api/yo', (req, res) => res.json(req.user));
   app.use('/api', rutasPostulaciones(repo));
   app.use('/api', rutasVoluntario(repo));
+  app.use('/api', rutasOrganizador(repo));
 
   app.use('/api', notFound);
   app.use(errorHandler);
