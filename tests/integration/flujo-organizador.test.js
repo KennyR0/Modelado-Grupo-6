@@ -102,6 +102,34 @@ describe('Integración del flujo principal (demo): publicar → recomendar → p
   });
 });
 
+describe('Integración IMP-10: panel de participación', () => {
+  it('los totales coinciden con las postulaciones y el cierre registrados en el flujo', async () => {
+    const app = createApp({ repo: createRepo(seed()) });
+    const { body: reto } = await request(app).post('/api/retos').set(como('org-1')).send({ ...nuevoReto, cupo: 2 });
+    await request(app).post(`/api/retos/${reto.id}/publicar`).set(como('org-1'));
+    const { body: p1 } = await request(app).post(`/api/retos/${reto.id}/postulaciones`).set(como('vol-1'));
+    await request(app).post(`/api/retos/${reto.id}/postulaciones`).set(como('vol-2'));
+    await request(app).post(`/api/postulaciones/${p1.id}/decision`).set(como('org-1')).send({ decision: 'ACEPTAR' });
+
+    const antes = await request(app).get('/api/panel').set(como('org-1'));
+    expect(antes.status).toBe(200);
+    expect(antes.body.totales).toEqual({ pendientes: 1, confirmadas: 1, cerradas: 0 });
+
+    const { body: ev } = await request(app).post(`/api/retos/${reto.id}/evidencias`).set(como('vol-1')).send({ descripcion: 'Listo' });
+    await request(app).post(`/api/evidencias/${ev.id}/validar`).set(como('org-1')).send({ aprobar: true });
+
+    const despues = await request(app).get('/api/panel').set(como('org-1'));
+    expect(despues.body.totales).toEqual({ pendientes: 1, confirmadas: 0, cerradas: 1 });
+    expect(despues.body.porReto[0]).toMatchObject({ retoId: reto.id, estado: 'CERRADO', cerradas: 1 });
+
+    const otroOrg = await request(app).get('/api/panel').set(como('org-2'));
+    expect(otroOrg.body.porReto.map((r) => r.retoId)).toEqual(['parecido']); // solo ve sus retos
+
+    const vol = await request(app).get('/api/panel').set(como('vol-1'));
+    expect(vol.status).toBe(403);
+  });
+});
+
 describe('Integración IMP-09 (cambio de requisito): cancelar y ofrecer alternativas sin inscripción automática', () => {
   let app;
   beforeEach(() => {
