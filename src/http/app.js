@@ -5,6 +5,7 @@ import { createRepo } from '../repo/memoryRepo.js';
 import { loadSeed } from '../repo/seed.js';
 import { demoAuth } from './auth.js';
 import { errorHandler, notFound } from './errorHandler.js';
+import { rutasPostulaciones } from './rutas/postulaciones.js';
 
 const { version } = JSON.parse(
   readFileSync(new URL('../../package.json', import.meta.url), 'utf8'),
@@ -32,6 +33,7 @@ export function createApp({ repo = createRepo(loadSeed()) } = {}) {
   // A partir de aquí toda la API requiere un usuario demo.
   app.use('/api', demoAuth(repo));
   app.get('/api/yo', (req, res) => res.json(req.user));
+  app.use('/api', rutasPostulaciones(repo));
 
   app.use('/api', notFound);
   app.use(errorHandler);
