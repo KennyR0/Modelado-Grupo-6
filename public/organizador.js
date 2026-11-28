@@ -136,7 +136,34 @@ function confirmarCancelacion(reto, boton) {
   );
 }
 
+async function cargarPanel() {
+  const cont = $('panel');
+  const datos = await conCarga(cont, $('estado-panel'), () => api('/api/panel'));
+  if (!datos) return;
+  if (datos.porReto.length === 0) {
+    cont.replaceChildren(el('p', { class: 'vacio' }, 'Sin datos todavía: publica un reto para ver la participación.'));
+    return;
+  }
+  const t = datos.totales;
+  const fila = (celdas, th = false) => el('tr', {}, celdas.map((c, i) => el(th || i === 0 ? 'th' : 'td', th ? { scope: 'col' } : i === 0 ? { scope: 'row' } : {}, String(c))));
+  cont.replaceChildren(
+    el(
+      'table',
+      {},
+      el('caption', {}, `Totales: ${t.pendientes} pendientes, ${t.confirmadas} confirmadas, ${t.cerradas} cerradas`),
+      el('thead', {}, fila(['Reto', 'Estado', 'Pendientes', 'Confirmadas', 'Cerradas'], true)),
+      el(
+        'tbody',
+        {},
+        datos.porReto.map((r) => fila([r.titulo, ETIQUETA[r.estado] ?? r.estado, r.pendientes, r.confirmadas, r.cerradas])),
+        fila(['Total', '', t.pendientes, t.confirmadas, t.cerradas]),
+      ),
+    ),
+  );
+}
+
 async function cargarRetos() {
+  cargarPanel();
   const ul = $('mis-retos');
   const region = $('estado-retos');
   const retos = await conCarga(ul, region, () => api('/api/organizador/retos'));

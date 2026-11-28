@@ -1,6 +1,6 @@
 # Matriz de trazabilidad: historia → modelo → código → prueba
 
-Cada fila enlaza un criterio de aceptación del [backlog](backlog-impulsolocal.md) con el elemento del modelo, el código que lo implementa, la prueba automatizada que lo comprueba y su resultado. Todas las pruebas corren en cada push y PR en GitHub Actions; el resultado "✅" corresponde a la versión `v1.0.0` (commit `21c4536`, 75 pruebas en verde).
+Cada fila enlaza un criterio de aceptación del [backlog](backlog-impulsolocal.md) con el elemento del modelo, el código que lo implementa, la prueba automatizada que lo comprueba y su resultado. Todas las pruebas corren en cada push y PR en GitHub Actions; el resultado "✅" corresponde a la versión `v1.0.0` (commit `21c4536`, 75 pruebas en verde); la fila 9 (IMP-10) se agregó en `v1.1.0` (80 pruebas).
 
 La columna "Modelo / elemento" usa los nombres del código (`Reto`, `Postulacion`, `Evidencia`, `Voluntario`/`Organizador`). Al integrar con los diagramas del portafolio U4, verificar que los nombres coincidan.
 
@@ -14,6 +14,7 @@ La columna "Modelo / elemento" usa los nombres del código (`Reto`, `Postulacion
 | 6 | **IMP-09 CA1–CA2** (cambio de requisito): cancelar conserva historial y las alternativas no inscriben | Transición `BORRADOR/PUBLICADO → CANCELADO` con motivo en `Reto.historial` | [`cancelar()`](../src/domain/reto.js), [`alternativasPorCancelacion()`](../src/domain/alternativas.js) | `tests/unit/cancelacion.test.js`; `flujo-organizador.test.js` › *cancela, informa afectados y alternativas…* | ✅ TDD ciclo 4: rojo `78ebf81` → verde `0431ffc` → refactor `0b14e08` |
 | 7 | **IMP-03 CA1–CA2**: publicar exige datos válidos; el borrador no aparece en el catálogo | `Reto` (estado `BORRADOR`), validaciones | [`crearReto()`, `publicar()`](../src/domain/reto.js), [`filtrarCatalogo()`](../src/domain/catalogo.js) | `tests/unit/reto.test.js`; `flujo-organizador.test.js` (422 con `errors[].pointer`) | ✅ rojo `7c2f766` → verde `c210a75` |
 | 8 | **IMP-01 CA2**: el perfil no publica datos de contacto | `Voluntario` (identidad ficticia) | [`validarPerfil()`](../src/domain/perfil.js) | `tests/unit/perfil-catalogo.test.js`; `flujo-voluntario.test.js` (422 `#/email`) | ✅ rojo `658a232` → verde `c91ec9e` |
+| 9 | **IMP-10 CA1–CA2**: el panel separa pendientes, confirmadas y cerradas, y los totales coinciden con los registros | `Organizador` 1 — 0..* `Reto` — 0..* `Postulacion` | [`panelDeParticipacion()`](../src/domain/panel.js), `GET /api/panel` | `tests/unit/panel.test.js`; `flujo-organizador.test.js` › *IMP-10: los totales coinciden…* | ✅ `v1.1.0`: rojo `6187340` ([CI rojo](https://github.com/KennyR0/Modelado-Grupo-6/actions/runs/46190876679)) → verde `a1830d6` |
 
 ## Cómo seguir una traza en el repositorio
 

@@ -3,6 +3,7 @@ import { crearReto, publicar, cancelar } from '../domain/reto.js';
 import { enviarEvidencia, validarCierre } from '../domain/cierre.js';
 import { alternativasPorCancelacion } from '../domain/alternativas.js';
 import { esOrganizadorDe } from '../domain/postulacion.js';
+import { panelDeParticipacion } from '../domain/panel.js';
 
 /** Fecha la última transición del historial (el dominio no conoce el reloj). */
 const fecharUltima = (reto) => {
@@ -29,6 +30,8 @@ export function retosService(repo) {
 
   return {
     deOrganizador: (actor) => retos().filter((r) => r.organizadorId === actor.id),
+
+    panel: (actor) => panelDeParticipacion({ actor, retos: retos(), postulaciones: postulaciones() }),
 
     crear: (actor, datos) => guardarReto({ id: repo.nuevoId('r'), ...crearReto({ actor, datos }) }),
 

@@ -9,6 +9,9 @@ export function rutasOrganizador(repo) {
 
   // IMP-03: crear (borrador) y publicar.
   r.get('/organizador/retos', soloOrg, (req, res) => res.json(servicio.deOrganizador(req.user)));
+
+  // IMP-10: panel de participación.
+  r.get('/panel', soloOrg, (req, res) => res.json(servicio.panel(req.user)));
   r.post('/retos', soloOrg, (req, res) => res.status(201).json(servicio.crear(req.user, req.body ?? {})));
   r.post('/retos/:id/publicar', soloOrg, (req, res) => res.json(servicio.publicar(req.user, req.params.id)));
 
