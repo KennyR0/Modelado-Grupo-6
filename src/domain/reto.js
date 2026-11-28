@@ -1,3 +1,54 @@
-// IMP-03: pendiente (TDD: primero la prueba).
-export function crearReto() {}
-export function publicar() {}
+// IMP-03: el organizador crea retos en borrador y los publica. El historial conserva cada transición.
+import { DomainError } from './errors.js';
+import { aMinutos } from './horario.js';
+import { DIAS } from './perfil.js';
+import { esOrganizadorDe } from './postulacion.js';
+
+const HORA = /^([01]\d|2[0-3]):[0-5]\d$/;
+const textoVacio = (v) => typeof v !== 'string' || v.trim() === '';
+
+function validar(datos) {
+  const errors = [];
+  if (textoVacio(datos.titulo)) errors.push({ pointer: '#/titulo', detail: 'Escribe un título.' });
+  if (!Number.isInteger(datos.cupo) || datos.cupo <= 0) {
+    errors.push({ pointer: '#/cupo', detail: 'El cupo debe ser un número entero mayor que 0.' });
+  }
+  if (!Array.isArray(datos.habilidades) || datos.habilidades.filter((h) => !textoVacio(h)).length === 0) {
+    errors.push({ pointer: '#/habilidades', detail: 'Indica al menos una habilidad.' });
+  }
+  const h = datos.horario ?? {};
+  if (!DIAS.includes(h.dia) || !HORA.test(h.inicio ?? '') || !HORA.test(h.fin ?? '') || aMinutos(h.inicio) >= aMinutos(h.fin)) {
+    errors.push({ pointer: '#/horario', detail: 'Indica día válido y hora de inicio anterior a la de fin (HH:MM).' });
+  }
+  if (textoVacio(datos.criterioCierre)) {
+    errors.push({ pointer: '#/criterioCierre', detail: 'Describe el criterio de cierre.' });
+  }
+  if (errors.length > 0) throw new DomainError('VALIDACION', 'Revisa los datos del reto.', { errors });
+}
+
+export function crearReto({ actor, datos = {} }) {
+  if (actor?.rol !== 'organizador') {
+    throw new DomainError('NO_AUTORIZADO', 'Solo un organizador publica retos.');
+  }
+  validar(datos);
+  return {
+    titulo: datos.titulo.trim(),
+    organizadorId: actor.id,
+    estado: 'BORRADOR',
+    cupo: datos.cupo,
+    habilidades: datos.habilidades.map((x) => x.trim().toLowerCase()).filter(Boolean),
+    horario: { dia: datos.horario.dia, inicio: datos.horario.inicio, fin: datos.horario.fin },
+    criterioCierre: datos.criterioCierre.trim(),
+    historial: [{ estado: 'BORRADOR' }],
+  };
+}
+
+export function publicar({ actor, reto }) {
+  if (!esOrganizadorDe(actor, reto)) {
+    throw new DomainError('NO_AUTORIZADO', 'Solo el organizador de este reto lo publica.');
+  }
+  if (reto.estado !== 'BORRADOR') {
+    throw new DomainError('ESTADO_INVALIDO', `El reto está ${reto.estado}; solo se publica un borrador.`);
+  }
+  return { ...reto, estado: 'PUBLICADO', historial: [...(reto.historial ?? []), { estado: 'PUBLICADO' }] };
+}
