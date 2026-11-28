@@ -52,6 +52,8 @@ Todos se fusionaron con *merge commit* (sin squash) para conservar los commits r
 
 ## Documentos relacionados
 
+- [Informe DevOps (PDF)](../entregas/tarea-devops-impulsolocal.pdf) y [guion del video DevOps](guion-video-devops.md); capturas en `evidencia/devops/`
+
 - [Trazabilidad historia → modelo → código → prueba](trazabilidad.md)
 - [Requisitos no funcionales verificables](rnf.md)
 - [Cobertura: qué mide y qué no](cobertura.md)
