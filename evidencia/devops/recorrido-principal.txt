@@ -1,0 +1,22 @@
+$ curl -s http://localhost:3000/health
+{"status":"ok","version":"1.1.0","commit":"local"}
+
+$ curl -s http://localhost:3000/api/recomendaciones -H 'X-User-Id: vol-1'   # IMP-04
+{"titulo":"Mural en la escuela del barrio","razones":["Habilidad coincidente: diseño","Horario dentro de tu disponibilidad (sabado 09:00–13:00)"]}
+{"titulo":"Tutoría de lectura","razones":["Habilidad coincidente: redacción","Horario dentro de tu disponibilidad (sabado 09:00–13:00)"]}
+{"titulo":"Afiches para la feria del barrio","razones":["Habilidad coincidente: diseño"]}
+
+$ curl -s -X POST http://localhost:3000/api/retos/r-1/postulaciones -H 'X-User-Id: vol-1'   # IMP-05
+{"id":"p-1","retoId":"r-1","estado":"PENDIENTE"}
+
+$ curl -s -X POST http://localhost:3000/api/postulaciones/p-1/decision -H 'X-User-Id: org-1' -d '{"decision":"ACEPTAR"}'   # IMP-06
+{"id":"p-1","estado":"CONFIRMADA"}
+
+$ curl -s -X POST http://localhost:3000/api/retos/r-1/evidencias -H 'X-User-Id: vol-1' -d '{"descripcion":"Mural terminado"}'   # IMP-08
+{"id":"e-2","estado":"PENDIENTE_REVISION"}
+
+$ curl -s -X POST http://localhost:3000/api/evidencias/e-2/validar -H 'X-User-Id: vol-1' -d '{"aprobar":true}'   # error esperado
+HTTP 403
+
+$ curl -s -X POST http://localhost:3000/api/evidencias/e-2/validar -H 'X-User-Id: org-1' -d '{"aprobar":true}'   # IMP-08 cierre
+{"evidencia":"APROBADA","reto":"CERRADO","historial":["BORRADOR","PUBLICADO","CERRADO"]}

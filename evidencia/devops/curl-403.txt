@@ -1,0 +1,14 @@
+
+HTTP/2 403 
+date: Sat, 28 Nov 2026 22:36:19 GMT
+content-type: application/problem+json; charset=utf-8
+content-length: 185
+etag: W/"b9-EjJDSNNSiJ92Uj/Mrv1ziHn/LYI"
+rndr-id: 020baa9d-a5be-494c
+server: cloudflare
+x-render-origin-server: Render
+cf-cache-status: DYNAMIC
+cf-ray: a61cd9cadf60c8a8-IAD
+alt-svc: h3=":443"; ma=86400
+
+{"type":"/problems/forbidden-role","title":"No tienes permiso para esta acción","status":403,"detail":"Esta acción requiere rol voluntario.","instance":"/api/retos/r-1/postulaciones"}

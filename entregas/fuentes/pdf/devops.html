@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Práctica DevOps - ImpulsoLocal - Grupo 6</title>
+<link rel="stylesheet" href="comun.css">
+<style>
+.manual img { display:block; margin:0 auto; }
+svg text { font-family: "DejaVu Sans", Arial, sans-serif; }
+</style>
+<script>
+// Si falta una captura que hay que sacar a mano (con sesión), se muestra un recuadro rojo en su lugar.
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.manual img').forEach(img => {
+    const hueco = () => { img.style.display='none'; img.parentElement.querySelector('.hueco').style.display='block'; };
+    img.addEventListener('error', hueco);
+    if (img.complete && img.naturalWidth === 0) hueco();
+  });
+});
+</script></head><body>
+
+<section class="page">
+  <h1>Práctica DevOps: GitHub Actions, pruebas y despliegue</h1>
+  <div style="font-size:11.5pt;color:#57606a;margin-bottom:4mm">Integración continua de XP y calidad operativa · ImpulsoLocal · Grupo 6</div>
+  <table class="ficha" style="font-size:9.3pt">
+    <tr><th>Curso</th><td>Modelado Ágil de Software · IS-505 · 2026-2 · Paralelo A</td></tr>
+    <tr><th>Equipo</th><td>Joan Samir Intriago Rade · Kenny Ariel Rivera Santana · Randi Jair Lopez Chavez</td></tr>
+    <tr><th>Repositorio</th><td>https://github.com/KennyR0/Modelado-Grupo-6</td></tr>
+    <tr><th>Workflow</th><td>https://github.com/KennyR0/Modelado-Grupo-6/blob/main/.github/workflows/ci.yml</td></tr>
+    <tr><th>Aplicación</th><td>https://impulsolocal-grupo6.onrender.com (versión: <code>/health</code>)</td></tr>
+  </table>
+
+  <h2>1. Introducción y entorno reproducible</h2>
+  <p>ImpulsoLocal es el mismo proyecto Kanban–XP del equipo: una aplicación Node.js (Express) con datos ficticios en memoria que conecta voluntarios con retos breves. La funcionalidad que verificamos es el recorrido «recomendación explicada → postulación → aceptación humana → cierre validado» (IMP-04, 05, 06 y 08).</p>
+  <ul>
+    <li><b>Requisitos:</b> Node.js 22.12 o superior y npm. No necesita base de datos ni servicios pagos.</li>
+    <li><b>Ejecución local:</b> <code>npm ci</code> → <code>npm test</code> (80 pruebas) → <code>npm start</code> → http://localhost:3000. El 28/11 lo comprobamos en un entorno limpio con Node 22: <code>npm ci</code> terminó sin errores y pasaron las 80 pruebas, con un 98,24 % de líneas cubiertas.</li>
+    <li><b>Estrategia de ramas:</b> ramas cortas <code>feature/IMP-XX-…</code> y <code>docs/…</code>, y PR hacia <code>main</code> con el check <code>test</code> obligatorio. Los commits siguen el ciclo TDD (<code>test(IMP-XX): rojo</code> → <code>feat: verde</code> → <code>refactor</code>) y el merge se hace sin squash para conservar ese ciclo.</li>
+  </ul>
+
+  <h2>2. Arquitectura mínima del despliegue</h2>
+  <svg viewBox="0 0 720 200" width="100%" role="img" aria-label="Flujo de despliegue">
+    <defs><marker id="f" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#57606a"/></marker></defs>
+    <g font-size="11">
+      <rect x="5" y="20" width="120" height="62" rx="6" fill="#eef3f8" stroke="#0b3d6e"/>
+      <text x="65" y="44" text-anchor="middle" font-weight="bold">Desarrollador</text><text x="65" y="60" text-anchor="middle">rama feature/IMP-XX</text><text x="65" y="74" text-anchor="middle">push + PR</text>
+      <rect x="150" y="10" width="170" height="82" rx="6" fill="#eef3f8" stroke="#0b3d6e"/>
+      <text x="235" y="30" text-anchor="middle" font-weight="bold">GitHub</text><text x="235" y="47" text-anchor="middle">PR + revisión de un par</text><text x="235" y="63" text-anchor="middle">Actions · job test:</text><text x="235" y="78" text-anchor="middle">npm ci · pruebas · /health</text>
+      <rect x="345" y="10" width="160" height="82" rx="6" fill="#fff8e5" stroke="#d4a72c"/>
+      <text x="425" y="30" text-anchor="middle" font-weight="bold">job deploy</text><text x="425" y="47" text-anchor="middle">solo en main y si test ✓</text><text x="425" y="63" text-anchor="middle">secreto</text><text x="425" y="78" text-anchor="middle">RENDER_DEPLOY_HOOK_URL</text>
+      <rect x="530" y="10" width="185" height="82" rx="6" fill="#eef8f0" stroke="#1a7f37"/>
+      <text x="622" y="30" text-anchor="middle" font-weight="bold">Render (Web Service)</text><text x="622" y="47" text-anchor="middle">Node 24 · Express</text><text x="622" y="63" text-anchor="middle">datos ficticios en memoria</text><text x="622" y="78" text-anchor="middle">Logs · Events · Rollback</text>
+      <rect x="530" y="128" width="185" height="62" rx="6" fill="#fff" stroke="#57606a"/>
+      <text x="622" y="150" text-anchor="middle" font-weight="bold">Usuario (navegador)</text><text x="622" y="166" text-anchor="middle">/ · /organizador.html</text><text x="622" y="181" text-anchor="middle">/health → versión y commit</text>
+      <rect x="150" y="128" width="355" height="62" rx="6" fill="#fff" stroke="#57606a" stroke-dasharray="4 3"/>
+      <text x="327" y="150" text-anchor="middle" font-weight="bold">Entorno local reproducible</text><text x="327" y="166" text-anchor="middle">npm ci → npm test → npm start (localhost:3000)</text><text x="327" y="181" text-anchor="middle">mismo código y mismas pruebas que el CI</text>
+      <line x1="125" y1="51" x2="148" y2="51" stroke="#57606a" stroke-width="1.5" marker-end="url(#f)"/>
+      <line x1="320" y1="51" x2="343" y2="51" stroke="#57606a" stroke-width="1.5" marker-end="url(#f)"/>
+      <line x1="505" y1="51" x2="528" y2="51" stroke="#57606a" stroke-width="1.5" marker-end="url(#f)"/>
+      <line x1="622" y1="92" x2="622" y2="126" stroke="#57606a" stroke-width="1.5" marker-end="url(#f)"/>
+      <line x1="65" y1="82" x2="65" y2="159" stroke="#57606a" stroke-width="1.5"/><line x1="65" y1="159" x2="148" y2="159" stroke="#57606a" stroke-width="1.5" marker-end="url(#f)"/>
+    </g>
+  </svg>
+  <p class="pie">El Auto-Deploy de Render está apagado: solo el job <code>deploy</code> del CI puede desplegar, y únicamente después de que pasen las pruebas.</p>
+</section>
+
+<section class="page">
+  <h2>3. Etapas del pipeline y qué comprueba cada una</h2>
+  <p>El workflow <code>ci.yml</code> se ejecuta en cada <i>push</i> y en cada PR hacia <code>main</code>.</p>
+  <table>
+    <tr><th>#</th><th>Etapa</th><th>Qué comprueba</th></tr>
+    <tr><td>1</td><td>Obtener el código</td><td>Que se prueba exactamente el commit del push o del PR.</td></tr>
+    <tr><td>2</td><td>Instalar Node 24 (caché npm)</td><td>Que el entorno es el mismo en cada ejecución.</td></tr>
+    <tr><td>3</td><td><code>npm ci</code></td><td>Que las dependencias se instalan exactamente como en <code>package-lock.json</code>. Así la instalación se puede repetir.</td></tr>
+    <tr><td>4</td><td><code>npm run coverage</code></td><td>Las reglas del dominio (pruebas unitarias) y la API con sus errores 4xx (integración con Supertest). Si una falla, el job queda en rojo.</td></tr>
+    <tr><td>5</td><td>Smoke test de <code>/health</code></td><td>Que el servidor arranca y responde. Cumple el papel de «build», porque Node no compila.</td></tr>
+    <tr><td>6–7</td><td>Artefacto y resumen de cobertura</td><td>Deja el reporte descargable y publica el porcentaje en la página de la ejecución.</td></tr>
+    <tr><td>8</td><td>Job <code>deploy</code> (<code>needs: test</code>)</td><td>Despliega solo si el código está en <code>main</code> y todo lo anterior pasó.</td></tr>
+  </table>
+  <div class="fig"><div class="dos"><img src="../img/ciyml_a.png"><img src="../img/ciyml_b.png"></div><div class="cap">Captura: <code>.github/workflows/ci.yml</code> en GitHub (65 líneas, en dos columnas).</div></div>
+</section>
+
+<section class="page">
+  <h2>4. Fallo controlado y corrección (ciclo TDD 1, IMP-05/06)</h2>
+  <p>Subimos a propósito las pruebas de la regla del cupo antes de escribir el código.</p>
+  <div class="fig"><img src="../img/ci_rojo.png" style="width:80%"><div class="cap">Ejecución fallida 46105991453 · commit <code>3eeab69</code> · 27/11 23:06: fallan 11 pruebas y el job <code>deploy</code> se omite.</div></div>
+  <p><b>Análisis del fallo:</b> las 11 pruebas nuevas de <code>tests/unit/postulacion.test.js</code> fallaron con <code>expected undefined to match object</code> y <code>expected function to throw</code>, porque <code>postular()</code> y <code>decidir()</code> todavía no tenían reglas. Las otras 7 pruebas siguieron en verde, así que el fallo estaba aislado en la regla nueva. Como <code>deploy</code> depende de <code>test</code>, el cambio roto no llegó a producción.</p>
+  <p><b>Corrección:</b> el commit <code>f4efe59</code> implementó el código mínimo: postulación PENDIENTE, sin duplicados ni exceso de cupo, y decisión solo del organizador dueño. Luego <code>95efe32</code> refactorizó sin cambiar el comportamiento.</p>
+  <div class="fig"><img src="../img/ci_verde.png" style="width:80%"><div class="cap">Ejecución corregida 46106085656 · commit <code>f4efe59</code> · 27/11 23:07: pasan 18 de 18 pruebas.</div></div>
+  <p class="pie">https://github.com/KennyR0/Modelado-Grupo-6/actions/runs/46105991453 (fallida) · …/actions/runs/46106085656 (corregida). Los ciclos 2, 3 y 4 repiten el patrón: <code>docs/evidencias.md</code>.</p>
+</section>
+
+<section class="page">
+  <h2>5. Verificación del producto desplegado</h2>
+  <p><b>Versión desplegada:</b> <code>/health</code> devuelve la versión 1.1.0 y el commit <code>c987045</code>, que es el último merge en <code>main</code> (PR #8).</p>
+  <div class="fig"><img src="../img/health.png" style="width:78%"></div>
+  <p><b>Recorrido principal en producción</b> (solo lectura, para no alterar los datos de la demo que usa el equipo): la vista del voluntario muestra las recomendaciones con su motivo (IMP-04).</p>
+  <div class="fig"><img src="../img/app_recomendaciones.png" style="width:62%"><div class="cap">https://impulsolocal-grupo6.onrender.com, vista de «Voluntaria Demo 1», 28/11/2026.</div></div>
+  <p><b>Recorrido completo</b> en el entorno local reproducible, con el mismo commit: postular → aceptar → evidencia → cierre validado. Se incluye un 403 esperado cuando un voluntario intenta validar el cierre.</p>
+  <div class="fig"><img src="../img/recorrido.png" style="width:86%"><div class="cap">Salida de <code>scripts/recorrido-principal.sh</code>. Para acortar, la imagen omite el encabezado <code>Content-Type</code>.</div></div>
+</section>
+
+<section class="page">
+  <h2>6. Caso de error, registros y secretos</h2>
+  <div class="fig"><img src="../img/curl403.png" style="width:80%"><div class="cap">Producción, 28/11 a las 17:36: un organizador intenta postular y recibe <code>403 forbidden-role</code> en formato Problem Details (RFC 9457).</div></div>
+  <p><b>Secretos:</b> la URL del Deploy Hook permite desplegar, así que se trata como credencial. Está guardada solo como secreto de GitHub <code>RENDER_DEPLOY_HOOK_URL</code>. No aparece en el código, GitHub la oculta en los logs y ninguna captura muestra su valor.</p>
+  <div class="dos">
+    <div class="fig manual"><img src="../img/secrets.png" style="width:100%"><div class="hueco" style="display:none">Falta la captura: GitHub → Settings → Secrets and variables → Actions (solo el nombre). Guárdala como img/secrets.png</div><div class="cap">Secreto en GitHub: se ve el nombre, nunca el valor.</div></div>
+    <div class="fig manual"><img src="../img/render_logs.png" style="width:100%"><div class="hueco" style="display:none">Falta la captura: Render → impulsolocal-grupo6 → Logs. Guárdala como img/render_logs.png</div><div class="cap">Registros del servicio en Render.</div></div>
+  </div>
+
+  <h2>7. Recuperación: volver a una versión estable</h2>
+  <ol>
+    <li><b>Rollback en Render (inmediato):</b> Events → elegir el último despliegue que funcionaba → <b>Rollback</b>. Después se comprueba en <code>/health</code> que el <code>commit</code> volvió al anterior.</li>
+    <li><b>Revertir en Git (deja rastro):</b> <code>git revert &lt;sha&gt;</code> mediante un PR. El CI vuelve a probar y despliega, y así <code>main</code> coincide otra vez con producción.</li>
+  </ol>
+  <p>Las etiquetas <code>v1.0.0</code> (<code>21c4536</code>) y <code>v1.1.0</code> marcan versiones estables a las que se puede volver.</p>
+  <div class="fig manual"><img src="../img/render_events.png" style="width:58%"><div class="hueco" style="display:none">Falta la captura: Render → Events (historial de despliegues y botón Rollback). Guárdala como img/render_events.png</div><div class="cap">Historial de despliegues en Render, desde donde se hace el rollback.</div></div>
+</section>
+
+<section class="page">
+  <h2>8. Revisión entre pares y trazabilidad</h2>
+  <table>
+    <tr><th>Historia</th><th>Criterio</th><th>Prueba</th><th>Rojo → verde</th><th>Revisión</th></tr>
+    <tr><td>IMP-05</td><td>CA1: la postulación queda pendiente de decisión humana</td><td><code>postulacion.test.js</code> «IMP-05 CA1…»</td><td><code>3eeab69</code> → <code>f4efe59</code></td><td>PR #2: Joan comenta en <code>postulacion.js:24</code> y aprueba</td></tr>
+    <tr><td>IMP-08</td><td>CA2: solo el organizador puede validar y cerrar</td><td><code>cierre.test.js</code> «IMP-08 CA2: un voluntario no puede validar el cierre…»</td><td><code>c00b268</code> → <code>f2f4e4a</code></td><td>PR #4: Randi comenta en <code>cierre.js:27</code> y aprueba</td></tr>
+    <tr><td>IMP-09</td><td>CA2: las alternativas no generan postulación</td><td><code>cancelacion.test.js</code> «IMP-09 CA2…»</td><td><code>78ebf81</code> → <code>0431ffc</code></td><td>PR #4: Randi comenta en <code>alternativas.js:12</code></td></tr>
+  </table>
+  <div class="dos">
+    <div class="fig"><img src="../img/pr2_titulo.png"><img src="../img/pr2_revision.png" style="width:80%"><div class="cap">PR #2: commits rojo ✗ y verde ✓, comentario de Joan en la línea y Approve.</div></div>
+    <div class="fig"><img src="../img/pr4_titulo.png"><img src="../img/pr4_revision.png" style="width:74%"><div class="cap">PR #4: comentarios de Randi en la línea y Approve; merge con 4 checks en verde.</div></div>
+  </div>
+
+  <h2>9. Aportes</h2>
+  <ul>
+    <li><b>Kenny Ariel Rivera Santana:</b> workflow de CI, despliegue en Render con Deploy Hook, ciclos TDD y PR #1 a #8.</li>
+    <li><b>Joan Samir Intriago Rade:</b> revisión con Approve del PR #2 (IMP-05/06) y merge del PR #1.</li>
+    <li><b>Randi Jair Lopez Chavez:</b> revisión con Approve del PR #4 (IMP-08/09), verificación del despliegue (versión, recorrido, caso 403, registros y rollback), redacción del informe y demo en video.</li>
+  </ul>
+</section>
+</body></html>
