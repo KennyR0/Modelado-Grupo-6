@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ImpulsoLocal · Organizador</title>
+  <link rel="stylesheet" href="/estilos.css">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <h1>ImpulsoLocal · Organizador</h1>
+    <nav aria-label="Vistas">
+      <a href="/">Voluntario</a>
+      <a href="/organizador.html" aria-current="page">Organizador</a>
+    </nav>
+    <div>
+      <label for="ver-como">Ver como</label>
+      <select id="ver-como"></select>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <p class="nota">Datos ficticios. La identidad es simulada para la demo: no hay inicio de sesión real.</p>
+    <div id="estado-general" class="estado" role="alert" tabindex="-1"></div>
+
+    <section aria-labelledby="t-nuevo">
+      <h2 id="t-nuevo">Publicar un reto</h2>
+      <form id="nuevo-reto" novalidate>
+        <fieldset>
+          <legend>Datos del reto (se guarda como borrador)</legend>
+          <label for="r-titulo">Título</label>
+          <input id="r-titulo" name="titulo" required>
+          <label for="r-habilidades">Habilidades requeridas (separadas por comas)</label>
+          <input id="r-habilidades" name="habilidades" required>
+          <div class="fila">
+            <div>
+              <label for="r-dia">Día</label>
+              <select id="r-dia" name="dia">
+                <option>lunes</option><option>martes</option><option value="miercoles">miércoles</option>
+                <option>jueves</option><option>viernes</option><option value="sabado" selected>sábado</option><option>domingo</option>
+              </select>
+            </div>
+            <div>
+              <label for="r-inicio">Desde</label>
+              <input id="r-inicio" name="inicio" type="time" value="10:00" required>
+            </div>
+            <div>
+              <label for="r-fin">Hasta</label>
+              <input id="r-fin" name="fin" type="time" value="12:00" required>
+            </div>
+            <div>
+              <label for="r-cupo">Cupo</label>
+              <input id="r-cupo" name="cupo" type="number" min="1" step="1" value="2" required>
+            </div>
+          </div>
+          <label for="r-criterio">Criterio de cierre</label>
+          <textarea id="r-criterio" name="criterioCierre" rows="2" required></textarea>
+          <button type="submit">Guardar borrador</button>
+        </fieldset>
+      </form>
+      <div id="estado-nuevo" class="estado" role="status"></div>
+    </section>
+
+    <section aria-labelledby="t-mis-retos">
+      <h2 id="t-mis-retos">Mis retos</h2>
+      <div id="estado-retos" class="estado" role="status"></div>
+      <ul id="mis-retos" class="tarjetas"></ul>
+    </section>
+  </main>
+
+  <dialog id="dialogo-cancelar" aria-labelledby="dk-titulo">
+    <h2 id="dk-titulo">Cancelar reto</h2>
+    <p id="dk-texto"></p>
+    <form method="dialog">
+      <label for="dk-motivo">Motivo (opcional, queda en el historial)</label>
+      <input id="dk-motivo" name="motivo">
+      <p class="nota">Cancelar no inscribe a nadie en otro reto: solo se sugieren alternativas.</p>
+      <div class="fila">
+        <button value="no" class="secundario">No, volver</button>
+        <button value="si" class="peligro">Sí, cancelar reto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="/organizador.js"></script>
+</body>
+</html>
