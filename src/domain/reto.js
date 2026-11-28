@@ -43,6 +43,13 @@ export function crearReto({ actor, datos = {} }) {
   };
 }
 
+/** Cambia el estado del reto y agrega la transición al historial (nunca se borra historial). */
+export const conTransicion = (reto, estado, extra = {}) => ({
+  ...reto,
+  estado,
+  historial: [...(reto.historial ?? []), { estado, ...extra }],
+});
+
 export function publicar({ actor, reto }) {
   if (!esOrganizadorDe(actor, reto)) {
     throw new DomainError('NO_AUTORIZADO', 'Solo el organizador de este reto lo publica.');
@@ -50,5 +57,5 @@ export function publicar({ actor, reto }) {
   if (reto.estado !== 'BORRADOR') {
     throw new DomainError('ESTADO_INVALIDO', `El reto está ${reto.estado}; solo se publica un borrador.`);
   }
-  return { ...reto, estado: 'PUBLICADO', historial: [...(reto.historial ?? []), { estado: 'PUBLICADO' }] };
+  return conTransicion(reto, 'PUBLICADO');
 }

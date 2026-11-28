@@ -1,11 +1,14 @@
 // IMP-08: evidencia del voluntario y validación del cierre por el organizador.
 import { DomainError } from './errors.js';
+import { esOrganizadorDe } from './postulacion.js';
+import { conTransicion } from './reto.js';
+
+const confirmadoEn = (actor, reto, postulaciones) =>
+  actor?.rol === 'voluntario' &&
+  postulaciones.some((p) => p.retoId === reto.id && p.voluntarioId === actor.id && p.estado === 'CONFIRMADA');
 
 export function enviarEvidencia({ actor, reto, postulaciones, descripcion }) {
-  const confirmado = postulaciones.some(
-    (p) => p.retoId === reto.id && p.voluntarioId === actor.id && p.estado === 'CONFIRMADA',
-  );
-  if (actor.rol !== 'voluntario' || !confirmado) {
+  if (!confirmadoEn(actor, reto, postulaciones)) {
     throw new DomainError('NO_AUTORIZADO', 'Solo un voluntario confirmado en este reto envía evidencia.');
   }
   if (reto.estado !== 'PUBLICADO') {
@@ -19,18 +22,15 @@ export function enviarEvidencia({ actor, reto, postulaciones, descripcion }) {
   return { retoId: reto.id, voluntarioId: actor.id, descripcion: descripcion.trim(), estado: 'PENDIENTE_REVISION' };
 }
 
+// Regla del docente: solo un organizador (el dueño del reto) valida el cierre.
 export function validarCierre({ actor, reto, evidencia, aprobar }) {
-  if (actor.rol !== 'organizador' || actor.id !== reto.organizadorId) {
+  if (!esOrganizadorDe(actor, reto)) {
     throw new DomainError('NO_AUTORIZADO', 'Solo el organizador de este reto valida el cierre.');
   }
   if (evidencia.estado !== 'PENDIENTE_REVISION') {
     throw new DomainError('ESTADO_INVALIDO', 'Esta evidencia ya fue revisada.');
   }
-  if (aprobar) {
-    return {
-      evidencia: { ...evidencia, estado: 'APROBADA' },
-      reto: { ...reto, estado: 'CERRADO', historial: [...(reto.historial ?? []), { estado: 'CERRADO' }] },
-    };
-  }
-  return { evidencia: { ...evidencia, estado: 'RECHAZADA' }, reto };
+  return aprobar
+    ? { evidencia: { ...evidencia, estado: 'APROBADA' }, reto: conTransicion(reto, 'CERRADO') }
+    : { evidencia: { ...evidencia, estado: 'RECHAZADA' }, reto };
 }
