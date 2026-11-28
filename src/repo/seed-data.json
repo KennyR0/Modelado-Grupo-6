@@ -1,0 +1,25 @@
+{
+  "usuarios": [
+    { "id": "org-1", "rol": "organizador", "alias": "Organizadora Demo 1" },
+    { "id": "org-2", "rol": "organizador", "alias": "Organizador Demo 2" },
+    {
+      "id": "vol-1",
+      "rol": "voluntario",
+      "alias": "Voluntaria Demo 1",
+      "habilidades": ["diseño", "redacción"],
+      "intereses": ["educación"],
+      "disponibilidad": [{ "dia": "sabado", "inicio": "09:00", "fin": "13:00" }]
+    },
+    {
+      "id": "vol-2",
+      "rol": "voluntario",
+      "alias": "Voluntario Demo 2",
+      "habilidades": ["programación"],
+      "intereses": ["ambiente"],
+      "disponibilidad": [{ "dia": "domingo", "inicio": "08:00", "fin": "12:00" }]
+    }
+  ],
+  "retos": [],
+  "postulaciones": [],
+  "evidencias": []
+}

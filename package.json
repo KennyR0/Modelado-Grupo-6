@@ -1,0 +1,25 @@
+{
+  "name": "impulsolocal",
+  "version": "0.1.0",
+  "description": "ImpulsoLocal: microvoluntariado y retos de comunidad (MVP, Grupo 6, IS-505)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^5.1.2",
+    "supertest": "^7.3.2",
+    "vitest": "^5.1.2"
+  }
+}
