@@ -60,5 +60,14 @@ export function publicar({ actor, reto }) {
   return conTransicion(reto, 'PUBLICADO');
 }
 
-// IMP-09: pendiente (TDD: primero la prueba).
-export function cancelar() {}
+// IMP-09 (cambio de requisito): cancelar deja de admitir postulaciones y conserva el historial.
+export function cancelar({ actor, reto, motivo }) {
+  if (!esOrganizadorDe(actor, reto)) {
+    throw new DomainError('NO_AUTORIZADO', 'Solo el organizador de este reto lo cancela.');
+  }
+  if (reto.estado !== 'BORRADOR' && reto.estado !== 'PUBLICADO') {
+    throw new DomainError('ESTADO_INVALIDO', `El reto está ${reto.estado}; ya no se puede cancelar.`);
+  }
+  const textoMotivo = typeof motivo === 'string' && motivo.trim() !== '' ? motivo.trim() : undefined;
+  return conTransicion(reto, 'CANCELADO', textoMotivo ? { motivo: textoMotivo } : {});
+}
