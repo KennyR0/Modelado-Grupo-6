@@ -3,13 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ImpulsoLocal · Microvoluntariado</title>
+  <title>ImpulsoLocal · Voluntariado</title>
+  <link rel="stylesheet" href="/estilos.css">
 </head>
 <body>
-  <main>
-    <h1>ImpulsoLocal</h1>
-    <p>MVP en construcción. Datos ficticios; la identidad es simulada (no hay inicio de sesión real).</p>
-    <p><a href="/health">Estado del servicio</a></p>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra">
+    <h1>ImpulsoLocal · Voluntario</h1>
+    <nav aria-label="Vistas">
+      <a href="/" aria-current="page">Voluntario</a>
+      <a href="/organizador.html">Organizador</a>
+    </nav>
+    <div>
+      <label for="ver-como">Ver como</label>
+      <select id="ver-como"></select>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <p class="nota">Datos ficticios. La identidad es simulada para la demo: no hay inicio de sesión real.</p>
+    <div id="estado-general" class="estado" role="alert" tabindex="-1"></div>
+
+    <section aria-labelledby="t-recomendaciones">
+      <h2 id="t-recomendaciones">Recomendados para ti</h2>
+      <p class="nota">Se calculan con reglas simples (habilidades y horario). Recomendar no te inscribe: postular es tu decisión.</p>
+      <ul id="recomendaciones" class="tarjetas" aria-live="polite"></ul>
+    </section>
+
+    <section aria-labelledby="t-catalogo">
+      <h2 id="t-catalogo">Retos abiertos</h2>
+      <form id="filtros" class="fila">
+        <div>
+          <label for="f-habilidad">Habilidad</label>
+          <input id="f-habilidad" name="habilidad" placeholder="por ejemplo, diseño" autocomplete="off">
+        </div>
+        <div>
+          <label for="f-dia">Día</label>
+          <select id="f-dia" name="dia">
+            <option value="">Cualquier día</option>
+            <option>lunes</option><option>martes</option><option value="miercoles">miércoles</option>
+            <option>jueves</option><option>viernes</option><option value="sabado">sábado</option><option>domingo</option>
+          </select>
+        </div>
+        <div><button type="submit">Filtrar</button></div>
+      </form>
+      <div id="estado-catalogo" class="estado" role="status"></div>
+      <ul id="catalogo" class="tarjetas"></ul>
+    </section>
+
+    <section aria-labelledby="t-mias">
+      <h2 id="t-mias">Mis postulaciones</h2>
+      <div id="estado-mias" class="estado" role="status"></div>
+      <ul id="mias" class="tarjetas"></ul>
+    </section>
+
+    <section aria-labelledby="t-perfil">
+      <h2 id="t-perfil">Mi perfil</h2>
+      <form id="perfil" novalidate>
+        <fieldset>
+          <legend>Habilidades, intereses y disponibilidad</legend>
+          <p class="nota">No escribas correos, teléfonos ni datos reales.</p>
+          <label for="p-habilidades">Habilidades (separadas por comas)</label>
+          <input id="p-habilidades" name="habilidades" aria-describedby="p-ayuda" required>
+          <label for="p-intereses">Intereses (separados por comas)</label>
+          <input id="p-intereses" name="intereses">
+          <div class="fila">
+            <div>
+              <label for="p-dia">Día disponible</label>
+              <select id="p-dia" name="dia">
+                <option>lunes</option><option>martes</option><option value="miercoles">miércoles</option>
+                <option>jueves</option><option>viernes</option><option value="sabado">sábado</option><option>domingo</option>
+              </select>
+            </div>
+            <div>
+              <label for="p-inicio">Desde</label>
+              <input id="p-inicio" name="inicio" type="time" required>
+            </div>
+            <div>
+              <label for="p-fin">Hasta</label>
+              <input id="p-fin" name="fin" type="time" required>
+            </div>
+          </div>
+          <p id="p-ayuda" class="nota">Ejemplo: diseño, redacción.</p>
+          <button type="submit">Guardar perfil</button>
+        </fieldset>
+      </form>
+      <div id="estado-perfil" class="estado" role="status"></div>
+    </section>
   </main>
+
+  <dialog id="dialogo-choque" aria-labelledby="dc-titulo">
+    <h2 id="dc-titulo">Choque de horario</h2>
+    <div id="dc-detalle"></div>
+    <p>¿Quieres enviar la postulación de todas formas? Quedará pendiente de la decisión del organizador.</p>
+    <form method="dialog" class="fila">
+      <button value="cancelar" class="secundario">No, revisar primero</button>
+      <button value="confirmar">Sí, postular igual</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/voluntario.js"></script>
 </body>
 </html>
