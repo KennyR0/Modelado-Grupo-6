@@ -4,7 +4,8 @@ Pega este texto en el campo «Texto en línea» de la tarea. Antes de enviar, co
 
 **Documento común:** unidad-3-tablero-kanban.pdf (adjunto).
 
-- Tablero accesible: https://github.com/KennyR0/Modelado-Grupo-6/blob/main/docs/kanban/tablero.md
+- Tablero accesible (GitHub Projects): https://github.com/users/KennyR0/projects/4
+- Registro de tarjetas y métricas: https://github.com/KennyR0/Modelado-Grupo-6/blob/main/docs/kanban/tablero.md
 - Registro de flujo (editable): https://github.com/KennyR0/Modelado-Grupo-6/blob/main/docs/kanban/registro_flujo.csv
 - Capturas: https://github.com/KennyR0/Modelado-Grupo-6/tree/main/evidencia/kanban
 - Fuente editable del informe: https://github.com/KennyR0/Modelado-Grupo-6/tree/main/entregas/fuentes
