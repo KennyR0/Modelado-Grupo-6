@@ -9,7 +9,7 @@
 - [Unidad 2: visión, backlog y roadmap](entregas/unidad-2-plan-impulsolocal.pdf)
 - [Unidad 3: tablero Kanban](entregas/unidad-3-tablero-kanban.pdf)
 - [Tarea DevOps: CI/CD, despliegue y rollback](entregas/tarea-devops-impulsolocal.pdf) · [guion del video](docs/guion-video-devops.md)
-- [Tablero y registro](docs/kanban/tablero.md)
+- [Tablero Kanban en GitHub Projects](https://github.com/users/KennyR0/projects/4) · [registro de tarjetas y métricas](docs/kanban/tablero.md)
 - [Backlog común](docs/backlog-impulsolocal.md)
 - [Aportes propuestos](docs/aportes.md)
 

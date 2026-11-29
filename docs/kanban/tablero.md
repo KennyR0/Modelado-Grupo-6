@@ -2,6 +2,8 @@
 
 **Estado:** actualizado el 28 de noviembre de 2026 con fechas reales de GitHub. **Repositorio:** https://github.com/KennyR0/Modelado-Grupo-6.
 
+**Tablero en GitHub Projects:** https://github.com/users/KennyR0/projects/4 (público). Tiene las seis columnas con sus políticas, WIP 2 en En desarrollo y 2 en Pruebas, y las tarjetas K6-11 a K6-18 como issues [#11](https://github.com/KennyR0/Modelado-Grupo-6/issues/11) a [#18](https://github.com/KennyR0/Modelado-Grupo-6/issues/18), cada una con su PR, responsable → revisor, fechas y cycle time. Este archivo conserva el registro y las métricas.
+
 ## Tarjetas del MVP (flujo medido)
 
 | Backlog | Por hacer | En desarrollo (0/2) | En revisión | Pruebas (0/2) | Hecho |
